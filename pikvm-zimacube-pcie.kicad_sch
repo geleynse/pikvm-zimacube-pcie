@@ -13,7 +13,6 @@
 		(comment 2 "PCB: 150mm x 64mm, 2-layer, 1.6mm")
 		(comment 3 "waywardsignalsystems.com")
 	)
-
 	(lib_symbols
 		(symbol "power:GND"
 			(power)
@@ -409,7 +408,6 @@
 			)
 		)
 	)
-
 	(text "ZimaCube PiKVM PCIe Card v2.1 - Schematic"
 		(at 30 10 0)
 		(effects
@@ -420,7 +418,6 @@
 		)
 		(uuid "a0000001-0001-0001-0001-000000000001")
 	)
-
 	(text "POWER PATH:\n12V (PCIe) -> F1 (Polyfuse 3A) -> Q5 (P-MOSFET revpol) -> U1 (MP1584EN buck) -> +5V rail\n3.3V (PCIe) -> +3V3 rail (direct)\n\nATX CONTROL: 4x PC817 optocouplers (U2-U5)\nUSB OTG: Pi 4 USB-C port -> USB-C to 9-pin cable -> J4 header (NO VCC!) -> D5 (USBLC6) -> ZimaCube\nFAN: GPIO18 -> Q4 (2N7002) -> J5 JST-XH\nSTATUS LEDs: D2 (green/5V), D3 (blue/PWR), D4 (yellow/HDD)\n\n*** CRITICAL: J4 USB header pins 1,5 (VCC) are NOT CONNECTED ***\n*** Pi is powered from PCIe 12V via buck converter and pogo pins ***\n*** Connecting both 5V sources WILL DAMAGE HARDWARE ***"
 		(at 30 15 0)
 		(effects
@@ -430,7 +427,6 @@
 		)
 		(uuid "a0000001-0001-0001-0001-000000000002")
 	)
-
 	(text "PCIe x1 Edge Connector (J1)"
 		(at 30 40 0)
 		(effects
@@ -441,7 +437,6 @@
 		)
 		(uuid "a0000001-0001-0001-0001-000000000003")
 	)
-
 	(text "J1 Pinout (selected):\nA1/B1  PRSNT1#\nA2/B2  +12V  x2 pins each\nA3/B3  +12V\nA10    +3.3V\nA11    +3.3V\nB10    +3.3V\nA/B17  GND\nA/B18  GND\nTX+/TX-  -> TP1/TP2\nRX+/RX-  -> TP3/TP4\nREFCLK+/- -> TP5/TP6\nPERST#   -> TP7 + J8\nWAKE#    -> TP8 + J9\nSMBCLK/DAT -> J6 (I2C)"
 		(at 55 55 0)
 		(effects
@@ -451,7 +446,6 @@
 		)
 		(uuid "a0000001-0001-0001-0001-000000000004")
 	)
-
 	(text "Power Supply (12V -> 5V)"
 		(at 100 40 0)
 		(effects
@@ -462,7 +456,6 @@
 		)
 		(uuid "a0000001-0001-0001-0001-000000000005")
 	)
-
 	(text "F1: Polyfuse 3A (Bourns MF-MSMF300, 1812 SMD)\n  +12V from J1 -> F1 anode\n  F1 cathode -> Q5 source\n\nQ5: P-MOSFET reverse polarity (AO3401A SOT-23)\n  Gate: 100k to source (Q5_GATE net)\n  Gate: 100k to GND (pull-down)\n  Source: F1 cathode  |  Drain: U1_IN\n\nU1: MP1584EN Buck Module 12V->5V 3A\n  IN: +12V_protected  |  OUT: +5V\n  GND: GND\n  EN: +12V_protected (always on)\n  Preset to 5.0V output\n  Module includes inductors + FB resistors\n\nC1: 100uF/25V electrolytic (bulk on +5V)\nC2: 100nF/50V ceramic    (decoupling +5V)\nC3: 100nF/50V ceramic    (decoupling +12V in)"
 		(at 100 45 0)
 		(effects
@@ -472,7 +465,6 @@
 		)
 		(uuid "a0000001-0001-0001-0001-000000000006")
 	)
-
 	(text "Raspberry Pi 4 Pogo Pin Interface (Pi face-down)"
 		(at 30 105 0)
 		(effects
@@ -483,7 +475,6 @@
 		)
 		(uuid "a0000001-0001-0001-0001-000000000007")
 	)
-
 	(text "POWER POGOS (contact Pi 4 bottom test pads):\n  TP34 -> +5V  (5V power in to Pi)\n  TP34 -> +5V  (redundant - two pogo pins on same pad)\n  TP7  -> +5V_SYS (system 5V rail, backup power path)\n  TP11 -> +3V3 (3.3V rail verification point)\n  PP3  -> GND\n  PP4  -> GND  (redundant)\n\n  NOTE: Pi 4 has NO USB D+/D- test pads on bottom.\n  USB OTG uses the Pi 4 USB-C port with an adapter cable.\n  Do NOT use PP22/PP23 — those are Ethernet LED pins and\n  shorting them will interfere with networking.\n\nGPIO POGOS (contact through-hole GPIO header vias from Pi bottom):\n  Pi Pin 18 via -> GPIO24 -> ATX PWR_BTN (U2)\n  Pi Pin 22 via -> GPIO25 -> ATX RST_BTN  (U3)\n  Pi Pin 40 via -> GPIO21 -> ATX PWR_LED sense (U4)\n  Pi Pin 15 via -> GPIO22 -> ATX HDD_LED sense (U5)\n  Pi Pin 12 via -> GPIO18 -> FAN PWM (Q4 gate via R8)\n  Pi Pin  3 via -> GPIO2  -> I2C SDA (J6)\n  Pi Pin  5 via -> GPIO3  -> I2C SCL (J6)\n  Pi Pin  8 via -> GPIO14 -> UART TX (J7)\n  Pi Pin 10 via -> GPIO15 -> UART RX (J7)\n  Pi Pin  6 via -> GND (GPIO ground reference)"
 		(at 30 110 0)
 		(effects
@@ -493,7 +484,6 @@
 		)
 		(uuid "a0000001-0001-0001-0001-000000000008")
 	)
-
 	(text "Pi 4 Mounting:\n4x M2.5 alignment pegs at 58x49mm hole spacing\nM2.5 screws from top compress pogo springs\nP75-E2 pogo pins (or equivalent 1.5mm travel)\n\nTotal: ~14 pogo pins (6 power/GND + 8 GPIO + GND ref)"
 		(at 30 140 0)
 		(effects
@@ -503,7 +493,6 @@
 		)
 		(uuid "a0000001-0001-0001-0001-000000000009")
 	)
-
 	(text "ATX Control - PC817 Optocouplers"
 		(at 100 105 0)
 		(effects
@@ -514,7 +503,6 @@
 		)
 		(uuid "a0000001-0001-0001-0001-000000000010")
 	)
-
 	(text "OUTPUT - Power Button (U2: PC817 DIP-4):\n  GPIO24 -> R1 (220R) -> U2 pin1 (LED anode)\n  U2 pin2 (LED cathode) -> GND\n  U2 pin4 (collector) -> ATX PWR_BTN pin\n  U2 pin3 (emitter)   -> ATX GND pin\n  J2 ribbon cable carries ATX signals\n\nOUTPUT - Reset Button (U3: PC817 DIP-4):\n  GPIO25 -> R2 (220R) -> U3 pin1\n  U3 pin2 -> GND\n  U3 pin4 -> ATX RST pin\n  U3 pin3 -> ATX GND\n\nINPUT - Power LED sense (U4: PC817 DIP-4):\n  ATX PWR_LED+ -> R3 (220R) -> U4 pin1\n  ATX PWR_LED- -> U4 pin2\n  U4 pin4 (collector) -> R5 (4.7k) -> +3V3; also -> GPIO21\n  U4 pin3 (emitter)   -> GND\n\nINPUT - HDD LED sense (U5: PC817 DIP-4):\n  ATX HDD_LED+ -> R4 (220R) -> U5 pin1\n  ATX HDD_LED- -> U5 pin2\n  U5 pin4 (collector) -> R6 (4.7k) -> +3V3; also -> GPIO22\n  U5 pin3 (emitter)   -> GND\n\nJ2: 2x5 pin header (ATX front panel ribbon cable)"
 		(at 100 110 0)
 		(effects
@@ -524,7 +512,6 @@
 		)
 		(uuid "a0000001-0001-0001-0001-000000000011")
 	)
-
 	(text "USB OTG Data Path (Pi USB-C -> J4 9-pin header)"
 		(at 30 165 0)
 		(effects
@@ -535,7 +522,6 @@
 		)
 		(uuid "a0000001-0001-0001-0001-000000000012")
 	)
-
 	(text "!!! CRITICAL SAFETY WARNING !!!\nJ4 VCC pins (1, 5) are NOT CONNECTED.\nPi 4 is powered from PCIe 12V via buck converter.\nZimaCube USB header also has 5V on pins 1 and 5.\nConnecting both 5V sources WILL DAMAGE HARDWARE.\n\nPi 4 USB-C port (OTG mode)\n  -> USB-C to 9-pin motherboard header cable (external)\n  -> J4 on-board 9-pin header (2x5-1, pin 10 blocked)\n  -> D5 USBLC6-2SC6 (SOT-23-6) TVS on D+/D- lines\n  -> Cable to ZimaCube internal USB 2.0 9-pin header\n\nJ4: Standard 9-pin USB 2.0 motherboard header (2x5 minus key)\n  Pin 1: VCC  -- NOT CONNECTED (trace cut, no copper)\n  Pin 2: USB1_DM (D-)\n  Pin 3: USB1_DP (D+)\n  Pin 4: GND\n  Pin 5: VCC  -- NOT CONNECTED (trace cut, no copper)\n  Pin 6: USB2_DM (D-) -- optional second port\n  Pin 7: USB2_DP (D+) -- optional second port\n  Pin 8: GND\n  Pin 9: KEY (blocked/missing pin)\n  Pin 10: NC (some headers omit this)\n\nD5 USBLC6-2SC6 TVS provides ESD protection on D+/D- lines.\n\nNote: ZimaCube WiFi dongle remains on USB-A port.\nOTG connects Pi to ZimaCube host simultaneously.\nThe USB-C to 9-pin cable routes outside the PCB."
 		(at 30 170 0)
 		(effects
@@ -545,7 +531,6 @@
 		)
 		(uuid "a0000001-0001-0001-0001-000000000013")
 	)
-
 	(text "Fan Control (GPIO18 PWM)"
 		(at 100 165 0)
 		(effects
@@ -556,7 +541,6 @@
 		)
 		(uuid "a0000001-0001-0001-0001-000000000014")
 	)
-
 	(text "GPIO18 -> R8 (10k, gate drive) -> Q4 gate (2N7002 SOT-23 N-MOSFET)\nR7 (10k) between Q4 gate and GND (pull-down ensures off at boot)\nQ4 drain -> J5 pin2 (fan -)\nJ5 pin1 -> +5V (fan +)\nD6: 1N4148 flyback diode across J5 (cathode to +5V, anode to fan-)\n\nJ5: 2-pin JST-XH 2.5mm (5V fan connector)"
 		(at 100 170 0)
 		(effects
@@ -566,7 +550,6 @@
 		)
 		(uuid "a0000001-0001-0001-0001-000000000015")
 	)
-
 	(text "Status LEDs (3mm THT, visible through bracket window)"
 		(at 30 200 0)
 		(effects
@@ -577,7 +560,6 @@
 		)
 		(uuid "a0000001-0001-0001-0001-000000000016")
 	)
-
 	(text "D2 Green  - Power Good:\n  +5V -> R9  (1k) -> D2 anode -> D2 cathode -> GND\n\nD3 Blue   - ATX Power State mirror:\n  GPIO21 (PWR_LED sense) -> R10 (1k) -> D3 -> GND\n  (Lights when ATX power is ON)\n\nD4 Yellow - HDD Activity mirror:\n  GPIO22 (HDD_LED sense) -> R11 (1k) -> D4 -> GND"
 		(at 30 205 0)
 		(effects
@@ -587,7 +569,6 @@
 		)
 		(uuid "a0000001-0001-0001-0001-000000000017")
 	)
-
 	(text "Breakout Headers"
 		(at 100 200 0)
 		(effects
@@ -598,7 +579,6 @@
 		)
 		(uuid "a0000001-0001-0001-0001-000000000018")
 	)
-
 	(text "J6: I2C + PCIe SMBus (4-pin 2.54mm)\n  Pin1: +3V3\n  Pin2: GPIO2 / SDA (also PCIe SMBDAT)\n  Pin3: GPIO3 / SCL (also PCIe SMBCLK)\n  Pin4: GND\n\nJ7: UART (3-pin 2.54mm)\n  Pin1: GPIO14 / TX\n  Pin2: GPIO15 / RX\n  Pin3: GND\n\nTP1/TP2:  PCIe TX+/TX-  (test pads, future v3)\nTP3/TP4:  PCIe RX+/RX-\nTP5/TP6:  PCIe REFCLK+/-\nTP7:      PCIe PERST#\nTP8:      PCIe WAKE#\n\nWaveshare TC358743 HDMI->CSI board:\n  2x M2.5 mounting holes on PCB\n  HDMI input faces PCIe bracket (shortest cable)\n  CSI ribbon cable (~5cm) to Pi CAMERA port\n  Powered from +5V rail"
 		(at 100 205 0)
 		(effects
@@ -608,7 +588,6 @@
 		)
 		(uuid "a0000001-0001-0001-0001-000000000019")
 	)
-
 	(text "PCIe Signal Test Pads"
 		(at 30 250 0)
 		(effects
@@ -619,7 +598,6 @@
 		)
 		(uuid "a0000001-0001-0001-0001-000000000020")
 	)
-
 	(text "All PCIe high-speed signals are routed to labeled test pads only (no active termination).\nDifferential pairs maintain 100R impedance routing for future PCIe bridge use.\n\nTP1: PCIE_TX_P   TP2: PCIE_TX_N\nTP3: PCIE_RX_P   TP4: PCIE_RX_N\nTP5: PCIE_CLK_P  TP6: PCIE_CLK_N\nTP7: PCIE_PERST_N (with optional 2-pin header J8)\nTP8: PCIE_WAKE_N  (with optional 2-pin header J9)"
 		(at 30 255 0)
 		(effects
@@ -629,7 +607,6 @@
 		)
 		(uuid "a0000001-0001-0001-0001-000000000021")
 	)
-
 	(text "Component Reference Summary"
 		(at 160 40 0)
 		(effects
@@ -640,7 +617,6 @@
 		)
 		(uuid "a0000001-0001-0001-0001-000000000022")
 	)
-
 	(text "Ref   Value / Part              Footprint\n-----------------------------------------------------------\nJ1    PCIe x1 Card Edge (62-pin)  PCIe_x1_Card_Edge\nJ2    2x5 pin ATX header          PinHeader_2x05_P2.54mm\nJ4    9-pin USB2.0 header(NO VCC) PinHeader_2x05_P2.54mm(-1)\nJ5    2-pin JST-XH fan            JST_XH_B2B-XH-A\nJ6    4-pin I2C header            PinHeader_1x04_P2.54mm\nJ7    3-pin UART header           PinHeader_1x03_P2.54mm\nJ8    2-pin PERST# header         PinHeader_1x02_P2.54mm\nJ9    2-pin WAKE# header          PinHeader_1x02_P2.54mm\n-----------------------------------------------------------\nF1    Polyfuse 3A (MF-MSMF300)    Fuse_1812_4532Metric\nQ5    AO3401A P-MOSFET (SOT-23)  SOT-23\nU1    MP1584EN Buck Module        Module_MP1584EN (custom)\nC1    100uF/25V Electrolytic      CP_Radial_D8.0mm_P3.50mm\nC2    100nF/50V Ceramic           C_0805_2012Metric\nC3    100nF/50V Ceramic           C_0805_2012Metric\n-----------------------------------------------------------\nU2    PC817 DIP-4 Optocoupler     DIP-4_W7.62mm\nU3    PC817 DIP-4 Optocoupler     DIP-4_W7.62mm\nU4    PC817 DIP-4 Optocoupler     DIP-4_W7.62mm\nU5    PC817 DIP-4 Optocoupler     DIP-4_W7.62mm\nR1    220R 0805                   R_0805_2012Metric\nR2    220R 0805                   R_0805_2012Metric\nR3    220R 0805                   R_0805_2012Metric\nR4    220R 0805                   R_0805_2012Metric\nR5    4.7k 0805                   R_0805_2012Metric\nR6    4.7k 0805                   R_0805_2012Metric\n-----------------------------------------------------------\nD5    USBLC6-2SC6 TVS (SOT-23-6) SOT-23-6\nQ4    2N7002 N-MOSFET (SOT-23)   SOT-23\nR7    10k 0805 (gate pull-down)   R_0805_2012Metric\nR8    10k 0805 (gate series)      R_0805_2012Metric\nD6    1N4148 DO-35 (flyback)      D_DO-35_SOD27_P7.62mm\n-----------------------------------------------------------\nD2    LED 3mm Green (power good)  LED_D3.0mm\nD3    LED 3mm Blue  (ATX power)   LED_D3.0mm\nD4    LED 3mm Yellow(HDD act)     LED_D3.0mm\nR9    1k 0805                     R_0805_2012Metric\nR10   1k 0805                     R_0805_2012Metric\nR11   1k 0805                     R_0805_2012Metric\n-----------------------------------------------------------\nPG1-4 M2.5 alignment pegs        MountingHole_2.7mm\nH1-H2 M2.5 mounting holes         MountingHole_2.7mm\nTP1-8 Test pads 1mm dia           TestPoint_Pad_1.0x1.0mm\nPOGO  P75-E2 pogo pins (14 total) Pogo_1.5mm_grid (custom)"
 		(at 160 45 0)
 		(effects
@@ -650,7 +626,6 @@
 		)
 		(uuid "a0000001-0001-0001-0001-000000000023")
 	)
-
 	(text "Key Nets:\n+12V:          J1(12V pins) -> F1 -> Q5_source\n+12V_PROTECTED: Q5_drain -> U1_IN\n+5V:           U1_OUT -> C1,C2 -> POGO_TP34 / Waveshare / J5 / D2\n+3V3:          J1(3.3V pins) -> R5,R6 pull-ups / status LEDs\nGND:           J1(GND pins) -> all GND nets\nGPIO24:        POGO_GPIO -> R1 -> U2_LED_A\nGPIO25:        POGO_GPIO -> R2 -> U3_LED_A\nGPIO21:        U4_COL -> R5_junction -> D3_via_R10\nGPIO22:        U5_COL -> R6_junction -> D4_via_R11\nGPIO18:        POGO_GPIO -> R8 -> Q4_gate\nUSB_DP:        J4_pin3 -> D5 -> J4_cable_out\nUSB_DM:        J4_pin2 -> D5 -> J4_cable_out\nSDA:           POGO_GPIO2 -> J6_pin2\nSCL:           POGO_GPIO3 -> J6_pin3\nUART_TX:       POGO_GPIO14 -> J7_pin1\nUART_RX:       POGO_GPIO15 -> J7_pin2\n\nNOTE: USB D+/D- come from Pi USB-C port via external cable,\nNOT from pogo pins. Pi 4 has no USB D+/D- test pads."
 		(at 160 150 0)
 		(effects
@@ -660,7 +635,6 @@
 		)
 		(uuid "a0000001-0001-0001-0001-000000000024")
 	)
-
 	(sheet_instances
 		(path "/"
 			(page "1")
