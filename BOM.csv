@@ -1,0 +1,48 @@
+Reference,Value,Description,Footprint,MPN,Qty,Notes
+J1,PCIe x1 Card Edge,PCIe x1 card edge connector 98-pin,Connector_PCIe:PCIe_x1_Card_Edge_98pos,PCIE-098-02-F-D-RA,1,Right-angle card edge; power + signal lanes
+J2,2x5 ATX Header,2x5 pin header 2.54mm for ATX front panel ribbon,Connector_PinHeader_2.54mm:PinHeader_2x05_P2.54mm_Vertical,67996-210HLF,1,Connects to ZimaCube ATX header in parallel
+J4,USB 2.0 9-pin Header,9-pin USB 2.0 motherboard header (2x5 minus key) - VCC NOT CONNECTED,Connector_PinHeader_2.54mm:PinHeader_2x05_P2.54mm_Vertical,67996-210HLF,1,"CRITICAL: VCC pins 1,5 have NO copper traces. Only D+ D- GND connected. TVS protected."
+J5,JST-XH 2-pin Fan,2-pin JST-XH 2.5mm vertical fan header,Connector_JST:JST_XH_B2B-XH-A_1x02_P2.50mm_Vertical,B2B-XH-A(LF)(SN),1,5V fan connector
+J6,I2C Header 4-pin,4-pin 2.54mm straight header (3V3 SDA SCL GND),Connector_PinHeader_2.54mm:PinHeader_1x04_P2.54mm_Vertical,M20-9990446,1,Also carries PCIe SMBus
+J7,UART Header 3-pin,3-pin 2.54mm straight header (TX RX GND),Connector_PinHeader_2.54mm:PinHeader_1x03_P2.54mm_Vertical,M20-9990346,1,Pi GPIO14/15 UART debug
+J8,PERST# Header 2-pin,2-pin 2.54mm optional header for PCIe PERST#,Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical,M20-9990246,1,Optional; used with TP7
+J9,WAKE# Header 2-pin,2-pin 2.54mm optional header for PCIe WAKE#,Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical,M20-9990246,1,Optional; used with TP8
+F1,MF-R300,Polyfuse resettable 3A 30V 1812 SMD,Fuse_1812_4532Metric,MF-R300,1,Bourns; protects Pi from PCIe 12V overcurrent
+Q5,AO3401A,P-MOSFET SOT-23 reverse polarity protection,Package_TO_SOT_SMD:SOT-23,AO3401A,1,Vgs(th)=-0.5V; RDS(on)=60mR; AO3401A or equivalent
+U1,MP1584EN Module,Buck converter module 12V to 5V 3A (MP1584EN based),Module:MP1584EN_20x11mm,MP1584EN-LF-Z,1,Pre-built module with inductor/FB; preset to 5.0V output
+C1,100uF/25V,Electrolytic capacitor radial 100uF 25V D8mm,Capacitor_THT:CP_Radial_D8.0mm_P3.50mm,UVR1E101MDD1TD,1,Bulk decoupling on +5V output rail
+C2,100nF/50V,MLCC 100nF 50V X7R 0805,Capacitor_SMD:C_0805_2012Metric,GRM21BR71H104KA01L,1,Ceramic decoupling +5V rail
+C3,100nF/50V,MLCC 100nF 50V X7R 0805,Capacitor_SMD:C_0805_2012Metric,GRM21BR71H104KA01L,1,Ceramic decoupling +12V input
+U2,PC817,PC817 optocoupler DIP-4 - ATX power button OUT,Package_DIP:DIP-4_W7.62mm,PC817,1,GPIO24 drives; collector/emitter across ATX PWR_BTN pins
+U3,PC817,PC817 optocoupler DIP-4 - ATX reset button OUT,Package_DIP:DIP-4_W7.62mm,PC817,1,GPIO25 drives; collector/emitter across ATX RST pins
+U4,PC817,PC817 optocoupler DIP-4 - ATX power LED IN,Package_DIP:DIP-4_W7.62mm,PC817,1,ATX PWR_LED drives; collector to GPIO21 sense
+U5,PC817,PC817 optocoupler DIP-4 - ATX HDD LED IN,Package_DIP:DIP-4_W7.62mm,PC817,1,ATX HDD_LED drives; collector to GPIO22 sense
+R1,220R,Resistor 220R 0805 1% - U2 LED series,Resistor_SMD:R_0805_2012Metric,RC0805FR-07220RL,1,GPIO24 current limiter into U2 LED
+R2,220R,Resistor 220R 0805 1% - U3 LED series,Resistor_SMD:R_0805_2012Metric,RC0805FR-07220RL,1,GPIO25 current limiter into U3 LED
+R3,220R,Resistor 220R 0805 1% - U4 LED series,Resistor_SMD:R_0805_2012Metric,RC0805FR-07220RL,1,ATX PWR_LED current limiter into U4 LED
+R4,220R,Resistor 220R 0805 1% - U5 LED series,Resistor_SMD:R_0805_2012Metric,RC0805FR-07220RL,1,ATX HDD_LED current limiter into U5 LED
+R5,4.7k,Resistor 4.7k 0805 1% - U4 collector pull-up,Resistor_SMD:R_0805_2012Metric,RC0805FR-074K7L,1,Pull-up to 3V3; junction also drives D3 LED and GPIO21
+R6,4.7k,Resistor 4.7k 0805 1% - U5 collector pull-up,Resistor_SMD:R_0805_2012Metric,RC0805FR-074K7L,1,Pull-up to 3V3; junction also drives D4 LED and GPIO22
+R7,10k,Resistor 10k 0805 1% - Q4 gate pull-down,Resistor_SMD:R_0805_2012Metric,RC0805FR-0710KL,1,Ensures fan MOSFET off at boot (gate to GND)
+R8,10k,Resistor 10k 0805 1% - Q4 gate series,Resistor_SMD:R_0805_2012Metric,RC0805FR-0710KL,1,GPIO18 gate drive series resistor
+R9,1k,Resistor 1k 0805 1% - D2 green LED,Resistor_SMD:R_0805_2012Metric,RC0805FR-071KL,1,+5V power good LED current limiter (~4mA)
+R10,1k,Resistor 1k 0805 1% - D3 blue LED,Resistor_SMD:R_0805_2012Metric,RC0805FR-071KL,1,ATX power status LED current limiter
+R11,1k,Resistor 1k 0805 1% - D4 yellow LED,Resistor_SMD:R_0805_2012Metric,RC0805FR-071KL,1,HDD activity LED current limiter
+D2,LED 3mm Green,LED 3mm THT green - power good indicator,LED_THT:LED_D3.0mm,LTST-C191KGKT,1,Visible through bracket window; anode to R9 to +5V
+D3,LED 3mm Blue,LED 3mm THT blue - ATX power state mirror,LED_THT:LED_D3.0mm,LTST-C191TBKT,1,Visible through bracket window; mirrors ATX power LED
+D4,LED 3mm Yellow,LED 3mm THT yellow - HDD activity mirror,LED_THT:LED_D3.0mm,LTST-C191YBKT,1,Visible through bracket window; mirrors ATX HDD LED
+D5,USBLC6-2SC6,USB TVS diode SOT-23-6 - USB OTG D+/D- ESD protection,Package_TO_SOT_SMD:SOT-23-6,USBLC6-2SC6,1,ESD/TVS protection on USB D+/D- lines from J4 header
+D6,1N4148,Signal diode DO-35 - fan flyback,Diode_THT:D_DO-35_SOD27_P7.62mm_Horizontal,1N4148,1,Flyback protection across J5 fan connector
+Q4,2N7002,N-MOSFET SOT-23 - fan PWM switch,Package_TO_SOT_SMD:SOT-23,2N7002,1,Vgs(th)=1.5V; RDS(on)=7.5R; fine for 5V fan
+TP1,TestPad,Test pad 1.5x1.5mm - PCIe TX+,TestPoint:TestPoint_Pad_1.0x1.0mm,,1,PCIE_TX_P - future PCIe bridge
+TP2,TestPad,Test pad 1.5x1.5mm - PCIe TX-,TestPoint:TestPoint_Pad_1.0x1.0mm,,1,PCIE_TX_N
+TP3,TestPad,Test pad 1.5x1.5mm - PCIe RX+,TestPoint:TestPoint_Pad_1.0x1.0mm,,1,PCIE_RX_P
+TP4,TestPad,Test pad 1.5x1.5mm - PCIe RX-,TestPoint:TestPoint_Pad_1.0x1.0mm,,1,PCIE_RX_N
+TP5,TestPad,Test pad 1.5x1.5mm - PCIe CLK+,TestPoint:TestPoint_Pad_1.0x1.0mm,,1,PCIE_REFCLK_P
+TP6,TestPad,Test pad 1.5x1.5mm - PCIe CLK-,TestPoint:TestPoint_Pad_1.0x1.0mm,,1,PCIE_REFCLK_N
+TP7,TestPad,Test pad 1.5x1.5mm - PCIe PERST#,TestPoint:TestPoint_Pad_1.0x1.0mm,,1,Active-low reset from host; also routed to J8
+TP8,TestPad,Test pad 1.5x1.5mm - PCIe WAKE#,TestPoint:TestPoint_Pad_1.0x1.0mm,,1,Active-low wake; also routed to J9
+PG1-4,M2.5 Peg,M2.5 alignment peg - Pi 4 mount corner,MountingHole:MountingHole_2.7mm_M2.5,,4,4x total (PG1-PG4); 58x49mm spacing matching Pi 4 holes
+H1-2,M2.5 Mount,M2.5 mounting hole - Waveshare TC358743 board,MountingHole:MountingHole_2.7mm_M2.5,,2,2x total (H1-H2); positions Waveshare HDMI to CSI board
+POGO,Pogo Pin,P75-E2 pogo pin 1.5mm travel - Pi test pads and GPIO vias,Pogo:P75-E2_1.5mmTravel,P75-E2,14,"14 total: 4x power (TP34x2 TP7 TP11), 2x GND (PP3 PP4), 8x GPIO vias, NO USB pogos"
+,USB-C to 9-pin Cable,USB-C male to 9-pin USB 2.0 motherboard header cable,N/A (external cable),,1,"EXTERNAL: Routes Pi 4 USB-C OTG port to J4 header. NOT a PCB component."
