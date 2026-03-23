@@ -134,7 +134,7 @@ PCIe 12V (J1 pins A2,A3,B2,B3)
     │
     ▼
 ┌───────────┐
-│ F1        │ MF-R300 Polyfuse, 3A hold, 30V
+│ F1        │ MF-MSMF300 Polyfuse, 3A hold, 30V
 │ Resettable│ Trips on overcurrent, auto-resets
 └─────┬─────┘
       │ +12V_FUSED
@@ -277,7 +277,7 @@ The Pi 4 mounts **face-down** on the PCB. Pogo pins on the PCB press upward agai
 
 **The Pi 4 does NOT have USB D+/D- test pads on the bottom of the board.**
 
-PP22 and PP23 are Ethernet LED test points that existed on Pi 2/3 models. They do **not** carry USB data on Pi 4. USB OTG is accessed via the Pi 4's USB-C port using an adapter cable.
+On the Pi 4, there are **no USB D+/D- test pads** on the bottom of the board. PP22 and PP23 are **Ethernet LED** test points -- shorting them will interfere with networking. USB OTG is accessed via the Pi 4's USB-C port using an adapter cable.
 
 ### Correct Pi 4 Test Points (from official Raspberry Pi 4 schematics)
 
@@ -358,7 +358,7 @@ The Pi 4's USB OTG mode is accessed through its USB-C port, **not** through test
 
 ### Why Not Pogo Pins for USB?
 
-The Pi 4 removed the USB D+/D- test pads (PP22/PP23) that existed on earlier Pi models. Those pads on Pi 4 are for Ethernet LED signals, not USB data. There is no way to access USB data from the bottom of a Pi 4 via pogo pins.
+The Pi 4 has **no USB D+/D- test pads** on the bottom of the board. PP22 and PP23 exist on Pi 4 but they are **Ethernet LED signals** -- connecting pogo pins to them would interfere with networking. There is no way to access USB data from the bottom of a Pi 4 via pogo pins.
 
 ### Connection Method
 
@@ -434,7 +434,7 @@ All high-speed signals maintain 100 ohm differential impedance routing. No activ
 
 | Ref | Value | MPN | Qty | Notes |
 |-----|-------|-----|-----|-------|
-| F1 | Polyfuse 3A | MF-R300 (Bourns) | 1 | 1812 SMD, 30V |
+| F1 | Polyfuse 3A | MF-MSMF300 (Bourns) | 1 | 1812 SMD, 30V |
 | Q5 | P-MOSFET | AO3401A | 1 | SOT-23, reverse polarity |
 | U1 | Buck module | MP1584EN-LF-Z | 1 | 12V-to-5V, 3A, pre-built module |
 | C1 | 100uF/25V | UVR1E101MDD1TD | 1 | Electrolytic, D8mm radial |
@@ -653,7 +653,7 @@ Ground loops are not a concern in this design because all ground references shar
 
 3. **Buck module preset** -- The MP1584EN module MUST be preset to exactly 5.0V before installation. The trimmer pot on the module is fragile. Adjust with a multimeter connected, then lock with a drop of nail polish or thread locker.
 
-4. **Polyfuse sizing** -- MF-R300 holds at 3A, trips at 6A. Pi 4 draws ~3A max under heavy load. Waveshare adds ~0.3A. Total budget ~3.3A. The polyfuse will hold fine under normal operation but will trip if there's a short.
+4. **Polyfuse sizing** -- MF-MSMF300 (1812 SMD) holds at 3A, trips at 6A. Pi 4 draws ~3A max under heavy load. Waveshare adds ~0.3A. Total budget ~3.3A. The polyfuse will hold fine under normal operation but will trip if there's a short.
 
 5. **USB VCC isolation** -- The J4 USB header intentionally has no copper on VCC pins (1 and 5). This is a safety feature, not a manufacturing defect. Do not "fix" this by adding jumper wires.
 

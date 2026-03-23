@@ -7,7 +7,7 @@ J6,I2C Header 4-pin,4-pin 2.54mm straight header (3V3 SDA SCL GND),Connector_Pin
 J7,UART Header 3-pin,3-pin 2.54mm straight header (TX RX GND),Connector_PinHeader_2.54mm:PinHeader_1x03_P2.54mm_Vertical,M20-9990346,1,Pi GPIO14/15 UART debug
 J8,PERST# Header 2-pin,2-pin 2.54mm optional header for PCIe PERST#,Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical,M20-9990246,1,Optional; used with TP7
 J9,WAKE# Header 2-pin,2-pin 2.54mm optional header for PCIe WAKE#,Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical,M20-9990246,1,Optional; used with TP8
-F1,MF-R300,Polyfuse resettable 3A 30V 1812 SMD,Fuse_1812_4532Metric,MF-R300,1,Bourns; protects Pi from PCIe 12V overcurrent
+F1,MF-MSMF300,Polyfuse resettable 3A 30V 1812 SMD,Fuse_1812_4532Metric,MF-MSMF300,1,Bourns; 1812 SMD package; protects Pi from PCIe 12V overcurrent
 Q5,AO3401A,P-MOSFET SOT-23 reverse polarity protection,Package_TO_SOT_SMD:SOT-23,AO3401A,1,Vgs(th)=-0.5V; RDS(on)=60mR; AO3401A or equivalent
 U1,MP1584EN Module,Buck converter module 12V to 5V 3A (MP1584EN based),Module:MP1584EN_20x11mm,MP1584EN-LF-Z,1,Pre-built module with inductor/FB; preset to 5.0V output
 C1,100uF/25V,Electrolytic capacitor radial 100uF 25V D8mm,Capacitor_THT:CP_Radial_D8.0mm_P3.50mm,UVR1E101MDD1TD,1,Bulk decoupling on +5V output rail
