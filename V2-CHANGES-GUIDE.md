@@ -48,35 +48,39 @@ Clean up any dangling wires. You should have a gap in the power section now.
 ### Step 2: Add PCIe Edge Connector
 
 1. Press `A` (Add Symbol)
-2. Search for `Conn_02x01` or use a generic 2-pin connector — we only need power pins
-   - **Better:** Use `Conn_PCI_Express_x1` if available in your KiCad libraries (Connector_PCIe)
-   - **Fallback:** Use a generic `Conn_02x04_Odd_Even` and label pins manually
+2. Search for **`Bus_PCI_Express_x1`** (library: `Connector:Bus_PCI_Express_x1`)
+   - This is the full PCIe x1 symbol with all pins correctly labeled
+   - **Fallback** if you want simpler: `Connector_Generic:Conn_02x04_Odd_Even` with manual labels
 3. Place it in the upper-left where J3 used to be
 4. Reference: **J8** (or next available)
-5. Value: `PCIe_x1_Power`
+5. Value: `PCIe_x1`
 
 **PCIe power pins we care about:**
-- +12V: A2, A3, B1, B2 (multiple for current sharing)
-- +3.3V: A10, A11, B8 (for pull-up resistors)
-- GND: A1, A4-A9, B4-B7, B9 (many ground pins)
+- +12V: pins A2, A3, B1, B2 (multiple for current sharing)
+- +3.3V: pins A10, A11, B8 (for pull-up resistors)
+- GND: pins A1, A4-A9, B4-B7, B9 (many ground pins)
+- All other pins (data lanes, REFCLK, etc.): **No Connect** (X symbol)
 
 **Wiring:**
 ```
 J8 +12V pins ──→ Wire to net label "+12V"
 J8 +3V3 pins ──→ Wire to existing +3V3 rail
 J8 GND pins  ──→ GND symbols
+All unused    ──→ No Connect (X) symbols
 ```
 
-If using a generic connector, just place net labels on the pins.
+**Note:** The full PCIe symbol has ~36 pins. Most are data/clock that we don't use. Place No Connect on all unused pins to keep ERC clean.
 
 ---
 
 ### Step 3: Add Reverse Polarity Protection (Q5 + R13)
 
-1. Add symbol: **Q_PMOS_GDS** (or `AO3401A` if in library)
+1. Add symbol: **`AO3401A`** (library: `Transistor_FET:AO3401A`) — this is the actual part
    - Reference: **Q5**
    - Value: `AO3401A`
-2. Add symbol: **R** (resistor)
+   - Pin order: Gate, Drain, Source (GDS) — matches SOT-23 pinout
+   - **Alternative:** `Transistor_FET:Q_PMOS_GDS` (generic P-MOSFET, same pinout)
+2. Add symbol: **`R`** (library: `Device:R`)
    - Reference: **R13**
    - Value: `100k`
 
@@ -94,11 +98,12 @@ Net "+12V" ──→ Q5 Source (pin S)
 
 ### Step 4: Add Buck Converter (U6: MP1584EN module)
 
-1. Add symbol: search for `MP1584EN` or use a generic voltage regulator symbol
-   - If not in library, use `Regulator_Switching:MP1584EN` or just draw a box with 3 pins (VIN, VOUT, GND)
+1. The MP1584EN is a **pre-built module** (not bare IC with external passives). It's NOT in the standard KiCad library. Best options:
+   - **Option A (recommended):** Use `Connector_Generic:Conn_01x03` as a 3-pin header (VIN, VOUT, GND). Label it clearly. The module solders to header pins on the PCB.
+   - **Option B:** Use `Regulator_Linear:L7805` or similar 3-pin regulator symbol as a stand-in (same VIN/VOUT/GND pinout). Change the value to `MP1584EN_Module`.
    - Reference: **U6**
    - Value: `MP1584EN`
-2. The MP1584EN is a **pre-built module** (not bare IC), so you just need VIN, VOUT, GND
+2. The module has its own inductor, Schottky, and feedback resistors built in. You just connect 3 wires.
 
 **Wiring:**
 ```
@@ -183,12 +188,12 @@ git commit -m "feat: v2 schematic — PCIe power, buck converter, 9-pin USB, rem
 
 ## Component Summary (v2 additions)
 
-| Ref | Value | Package | Notes |
-|-----|-------|---------|-------|
-| J8 | PCIe_x1 | PCIe edge connector | 12V + 3.3V + GND |
-| Q5 | AO3401A | SOT-23 | P-MOSFET reverse polarity |
-| R13 | 100kΩ | 0805 or THT | Gate pull-down |
-| U6 | MP1584EN | Module (pre-built) | 12V→5V, 3A |
+| Ref | Value | KiCad Library Symbol | Package | Notes |
+|-----|-------|---------------------|---------|-------|
+| J8 | PCIe_x1 | `Connector:Bus_PCI_Express_x1` | PCIe edge connector | 12V + 3.3V + GND (no-connect all data pins) |
+| Q5 | AO3401A | `Transistor_FET:AO3401A` | SOT-23 | P-MOSFET reverse polarity protection |
+| R13 | 100kΩ | `Device:R` | 0805 or THT | Gate pull-down for Q5 |
+| U6 | MP1584EN | `Connector_Generic:Conn_01x03` (stand-in) | Module (pre-built) | 12V→5V buck, 3A. Module solders to 3 header pins. |
 
 ## Components Removed from v1
 
