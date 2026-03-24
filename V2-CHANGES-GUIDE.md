@@ -136,18 +136,64 @@ Gate pulled to GND via 100kΩ → VGS always negative → MOSFET always ON. Reve
 
 ### Step 4: Add Buck Converter (U6: MP1584EN module)
 
-The MP1584EN is a **pre-built module** — not in standard KiCad libs.
+The MP1584EN is not in standard KiCad 9 libs. Create a **custom symbol** (SOIC-8, 8 pins + exposed GND pad) or use a generic regulator as a stand-in during schematic capture.
 
-1. Use **`Conn_01x03`** — library: **`Connector_Generic:Conn_01x03`** (3-pin header stand-in)
-   - Reference: **U6**, Value: `MP1584EN`
-   - Pin 1 = VIN, Pin 2 = VOUT, Pin 3 = GND (add text labels on silkscreen later)
+**Components for the buck converter section:**
+
+| Ref | Value | Library/Package | Role |
+|-----|-------|----------------|------|
+| U6 | MP1584EN | Custom symbol / SOIC-8 + exposed pad | Buck converter IC |
+| L1 | 33µH | Inductor_SMD (10×10mm shielded, ≥3A) | Power inductor |
+| D7 | SS34 | Device:D_Schottky / SMA | Freewheeling diode |
+| C6 | 22µF/25V | Device:C / 1206 ceramic | Input cap |
+| C7 | 22µF/25V | Device:C / 1206 ceramic | Output cap |
+| C8 | 100nF/25V | Device:C / 0805 ceramic | Bootstrap cap |
+| R14 | 52.3kΩ 1% | Device:R / 0805 | Feedback top (sets Vout) |
+| R15 | 10kΩ 1% | Device:R / 0805 | Feedback bottom |
+
+**MP1584EN Pinout (SOIC-8):**
+```
+Pin 1: BST   — bootstrap (100nF cap to SW)
+Pin 2: GND   — ground (+ exposed pad underneath)
+Pin 3: SW    — switch output (to inductor)
+Pin 4: VIN   — power input (12V)
+Pin 5: EN    — enable (tie to VIN = always on)
+Pin 6: FB    — feedback (voltage divider midpoint)
+Pin 7: COMP  — compensation (leave floating or add RC per datasheet)
+Pin 8: FREQ  — frequency set (tie to GND for default ~1.5MHz)
+```
 
 **Wiring:**
 ```
-Net "+12V_PROTECTED" ──→ U6 pin 1 (VIN)
-                         U6 pin 2 (VOUT) ──→ Net "+5V_BUCK"
-                         U6 pin 3 (GND)  ──→ GND
+Net "+12V_PROTECTED" ──→ U6 pin 4 (VIN)
+                         U6 pin 5 (EN) ──→ "+12V_PROTECTED" (always enabled)
+                         U6 pin 2 (GND) ──→ GND
+                         U6 pin 8 (FREQ) ──→ GND (default frequency)
+                         U6 exposed pad ──→ GND
+
+C6 (22µF input): "+12V_PROTECTED" to GND (close to U6 pin 4)
+
+U6 pin 1 (BST) ──→ C8 (100nF) ──→ U6 pin 3 (SW)
+
+U6 pin 3 (SW) ──→ L1 pin 1 (33µH inductor)
+                   L1 pin 2 ──→ Net "+5V_BUCK"
+
+D7 (SS34): Cathode to U6 pin 3 (SW), Anode to GND (freewheeling)
+
+C7 (22µF output): "+5V_BUCK" to GND (close to L1 output)
+
+Feedback divider:
+"+5V_BUCK" ──→ R14 (52.3kΩ) ──→ U6 pin 6 (FB) ──→ R15 (10kΩ) ──→ GND
+
+Output voltage: V_OUT = 0.8V × (1 + 52.3k/10k) = 4.98V ≈ 5.0V
 ```
+
+**PCB layout tips:**
+- Keep C6, U6, D7, L1, C7 tight — short high-current loops reduce EMI
+- SW trace is the noisy switching node — keep short and wide, no thin traces
+- FB trace is sensitive — route away from SW, keep short to divider resistors
+- GND exposed pad needs thermal relief vias to ground pour
+- Input and output caps: place as close as possible to their respective pins
 
 ---
 
@@ -176,6 +222,8 @@ Pin 10: (no pin / shrouded key)
 
 **⚠️ D+/D- are NOT connected on the PCB.** OTG data goes through an external USB-C to 9-pin cable from the **Pi 4's own USB-C port** to this header. The Pi's USB-C is the only port that supports gadget/device mode for PiKVM. The cable plugs into J4's corresponding socket on the ZimaCube motherboard side — this header is just the receiving end.
 
+**⚠️ USB 5VSB standby power requirement:** The USB header must provide ≥600mA on the 5V pins in standby (S5) state for the Pi to survive host power-off. Most ATX PSUs provide 2-3A on the 5VSB rail. Verify the ZimaCube's BIOS has **"USB Power in Standby"** or **"ErP Ready: Disabled"** (ErP disables standby power to save energy).
+
 Place a **PWR_FLAG** on the `+5V_USB_SB` net.
 
 ---
@@ -187,8 +235,10 @@ Two ideal diode controllers with outputs tied = automatic power switchover.
 **Add symbols:**
 1. **`LM66100DCK`** × 2 — library: **`Power_Management:LM66100DCK`** (SOT-23-6)
    - Reference: **U7** (USB standby path), **U8** (PCIe buck path)
-2. **`C`** × 2 — library: **`Device:C`** (0805)
-   - Reference: **C3** (1µF, U7 bypass), **C4** (1µF, U8 bypass)
+2. **`C`** × 3 — library: **`Device:C`**
+   - Reference: **C3** (1µF, 0805, U7 input bypass)
+   - Reference: **C4** (1µF, 0805, U8 input bypass)
+   - Reference: **C5** (470µF, radial electrolytic, USB 5VSB bulk cap — absorbs inrush current during Pi startup on standby power and smooths voltage sag)
 
 **LM66100DCK Pinout:**
 ```
@@ -210,6 +260,7 @@ Net "+5V_USB_SB"  ──→ U7 pin 1 (VIN)
                       U7 pin 6 (VOUT) ──→ Net "+5V_OR"
 
 C3 (1µF): "+5V_USB_SB" to GND (close to U7)
+C5 (470µF electrolytic): "+5V_USB_SB" to GND (bulk cap — place near J4)
 ```
 
 **Wiring U8 (PCIe buck path):**
@@ -284,12 +335,20 @@ git commit -m "feat: v2 schematic — PCIe power + USB 5VSB dual-power with LM66
 | J8 | PCIe_x1 | `Connector:Bus_PCI_Express_x1` | Edge connector | 12V + 3.3V + GND |
 | J4 | USB_9Pin_Header | `Connector_Generic:Conn_02x05_Odd_Even` | 2×5 pin header | Standby 5V + cable mount for OTG |
 | Q5 | AO3401A | `Transistor_FET:AO3401A` | SOT-23 | Reverse polarity protection |
-| R13 | 100kΩ | `Device:R` | 0805 or THT | Q5 gate pull-down |
-| U6 | MP1584EN | `Connector_Generic:Conn_01x03` (stand-in) | Module | 12V→5V buck, 3A |
+| R13 | 100kΩ | `Device:R` | 0805 | Q5 gate pull-down |
+| U6 | MP1584EN | Custom symbol | SOIC-8 + exposed pad | 12V→5V buck converter IC |
+| L1 | 33µH | `Inductor_SMD` | 10×10mm shielded | Buck power inductor |
+| D7 | SS34 | `Device:D_Schottky` | SMA | Buck freewheeling diode |
+| C6 | 22µF/25V | `Device:C` | 1206 ceramic | Buck input cap |
+| C7 | 22µF/25V | `Device:C` | 1206 ceramic | Buck output cap |
+| C8 | 100nF/25V | `Device:C` | 0805 ceramic | Bootstrap cap |
+| R14 | 52.3kΩ 1% | `Device:R` | 0805 | Feedback divider top |
+| R15 | 10kΩ 1% | `Device:R` | 0805 | Feedback divider bottom |
 | U7 | LM66100DCK | `Power_Management:LM66100DCK` | SOT-23-6 | Ideal diode — USB standby path |
 | U8 | LM66100DCK | `Power_Management:LM66100DCK` | SOT-23-6 | Ideal diode — PCIe buck path |
 | C3 | 1µF | `Device:C` | 0805 | U7 input bypass |
 | C4 | 1µF | `Device:C` | 0805 | U8 input bypass |
+| C5 | 470µF/10V | `Device:C` | Radial electrolytic | USB 5VSB bulk cap (inrush/sag) |
 
 ### Keep from v1 (27 components, unchanged)
 
@@ -318,10 +377,13 @@ Everything else: J1, J2, J5-J7, U1-U4, Q1, F1, D1-D4, R1-R10, C1-C2.
 
 | Part | ~Cost | Notes |
 |------|-------|-------|
+| MP1584EN IC | $0.50 | SOIC-8, widely available |
+| 33µH inductor | $0.40 | Shielded 10×10mm |
+| SS34 Schottky | $0.15 | SMA package |
 | 2× LM66100DCK | $1.50 | SOT-23-6 |
 | AO3401A | $0.30 | SOT-23 P-MOSFET |
-| MP1584EN module | $1.50 | Pre-built |
-| 2× 1µF ceramic | $0.10 | 0805 |
-| 100kΩ resistor | $0.02 | |
+| 470µF electrolytic | $0.20 | USB standby bulk cap |
+| Ceramic caps (4×) | $0.30 | 22µF×2, 1µF×2, 100nF |
+| Resistors (3×) | $0.10 | 100k, 52.3k, 10k |
 | PCIe edge connector | $0.50 | Or gold fingers on PCB edge |
 | **Total additions** | **~$4** | On top of v1 BOM (~$10) |
