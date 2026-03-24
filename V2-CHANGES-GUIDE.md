@@ -26,11 +26,14 @@ The v2 schematic starts as a fresh copy of v1 (commit `5d9f974`). These changes 
 | D1-D3 | LEDs | Device:LED | Status LEDs |
 | D4 | 1N4148 | Device:D | Fan flyback diode |
 | R1-R4 | 220R | Device:R | Optocoupler drive |
-| R5-R6 | 4.7k | Device:R | 3.3V pull-ups |
-| R7 | 10k | Device:R | Fan gate pull-down |
-| R8-R10 | 1k | Device:R | LED current limit |
-| **R11** | **5.1k** | **Device:R** | **⬅ REMOVE (USB-C CC1)** |
-| **R12** | **5.1k** | **Device:R** | **⬅ REMOVE (USB-C CC2)** |
+| R5 | 4.7k | Device:R | 3.3V pull-up (U3/GPIO21 power LED sense) |
+| R6 | 4.7k | Device:R | 3.3V pull-up (U4/GPIO22 HDD LED sense) |
+| R7 | 10k | Device:R | Fan MOSFET Q1 gate pull-down |
+| R8 | 1k | Device:R | LED D2 (blue) current limit |
+| R9 | 1k | Device:R | LED D3 (yellow) current limit |
+| R10 | 1k | Device:R | LED D1 (green) current limit |
+| **R11** | **5.1k** | **Device:R** | **⬅ REMOVE (USB-C CC1 pull-down)** |
+| **R12** | **5.1k** | **Device:R** | **⬅ REMOVE (USB-C CC2 pull-down)** |
 | C1 | 100uF | Device:C | Bulk cap |
 | C2 | 100nF | Device:C | HF decoupling |
 
