@@ -1,0 +1,4 @@
+(fp_lib_table
+  (version 7)
+  (lib (name "wss-logos")(type "KiCad")(uri "${KIPRJMOD}/wss-logos.pretty")(options "")(descr "WSS logo footprints"))
+)

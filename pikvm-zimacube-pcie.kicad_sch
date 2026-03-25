@@ -6181,7 +6181,7 @@
 		(uuid "9a98cc70-8d77-4e96-82c4-59b6b4f86980")
 	)
 	(label "GPIO15_UART_RX"
-		(at 140.97 140.97 180)
+		(at 140.97 146.05 180)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -6408,7 +6408,7 @@
 			(uuid "60ff4513-9a94-4da5-b245-599ac14d8ac9")
 		)
 		(instances
-			(project "pikvm-zimacube-hat"
+			(project "pikvm-zimacube-pcie"
 				(path "/000b005a-fd0c-4ff6-8812-06c24b51ed47"
 					(reference "#PWR07")
 					(unit 1)
@@ -6475,7 +6475,7 @@
 			(uuid "07f74eb7-41e6-43f5-bf44-4c960e0b6509")
 		)
 		(instances
-			(project "pikvm-zimacube-hat"
+			(project "pikvm-zimacube-pcie"
 				(path "/000b005a-fd0c-4ff6-8812-06c24b51ed47"
 					(reference "R12")
 					(unit 1)
@@ -6542,7 +6542,7 @@
 			(uuid "4aacd0fa-35a2-41aa-ba00-bc7028cfda32")
 		)
 		(instances
-			(project "pikvm-zimacube-hat"
+			(project "pikvm-zimacube-pcie"
 				(path "/000b005a-fd0c-4ff6-8812-06c24b51ed47"
 					(reference "C2")
 					(unit 1)
@@ -6552,7 +6552,7 @@
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 140.97 147.32 0)
+		(at 140.97 140.97 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -6608,7 +6608,7 @@
 			(uuid "406ec66e-d2de-4949-a5de-45092fe0627f")
 		)
 		(instances
-			(project "pikvm-zimacube-hat"
+			(project "pikvm-zimacube-pcie"
 				(path "/000b005a-fd0c-4ff6-8812-06c24b51ed47"
 					(reference "#PWR026")
 					(unit 1)
@@ -6675,7 +6675,7 @@
 			(uuid "467e518b-e448-4e9d-92b9-1e72e05dcb4d")
 		)
 		(instances
-			(project "pikvm-zimacube-hat"
+			(project "pikvm-zimacube-pcie"
 				(path "/000b005a-fd0c-4ff6-8812-06c24b51ed47"
 					(reference "C1")
 					(unit 1)
@@ -6741,7 +6741,7 @@
 			(uuid "ddcb429f-26ff-4a7e-9f65-f3aebfeec9fc")
 		)
 		(instances
-			(project "pikvm-zimacube-hat"
+			(project "pikvm-zimacube-pcie"
 				(path "/000b005a-fd0c-4ff6-8812-06c24b51ed47"
 					(reference "#PWR04")
 					(unit 1)
@@ -6807,7 +6807,7 @@
 			(uuid "9c712420-936a-41bc-90e9-4e7f9876dbe2")
 		)
 		(instances
-			(project "pikvm-zimacube-hat"
+			(project "pikvm-zimacube-pcie"
 				(path "/000b005a-fd0c-4ff6-8812-06c24b51ed47"
 					(reference "#PWR010")
 					(unit 1)
@@ -6873,7 +6873,7 @@
 			(uuid "3cea094f-b15b-421e-8ee8-808baec667fd")
 		)
 		(instances
-			(project "pikvm-zimacube-hat"
+			(project "pikvm-zimacube-pcie"
 				(path "/000b005a-fd0c-4ff6-8812-06c24b51ed47"
 					(reference "#PWR020")
 					(unit 1)
@@ -6939,7 +6939,7 @@
 			(uuid "c985783c-8c59-4ac6-aa04-3864cf20825b")
 		)
 		(instances
-			(project "pikvm-zimacube-hat"
+			(project "pikvm-zimacube-pcie"
 				(path "/000b005a-fd0c-4ff6-8812-06c24b51ed47"
 					(reference "#PWR023")
 					(unit 1)
@@ -7027,7 +7027,7 @@
 			(uuid "3f87c7fc-49c8-41c0-a44c-d80879b737c4")
 		)
 		(instances
-			(project "pikvm-zimacube-hat"
+			(project "pikvm-zimacube-pcie"
 				(path "/000b005a-fd0c-4ff6-8812-06c24b51ed47"
 					(reference "D4")
 					(unit 1)
@@ -7094,7 +7094,7 @@
 			(uuid "fd960625-8f4e-482d-b88e-3a026651d654")
 		)
 		(instances
-			(project "pikvm-zimacube-hat"
+			(project "pikvm-zimacube-pcie"
 				(path "/000b005a-fd0c-4ff6-8812-06c24b51ed47"
 					(reference "#FLG02")
 					(unit 1)
@@ -7164,7 +7164,7 @@
 			(uuid "f7137159-2044-4da5-8aa7-aae9c73a3e9b")
 		)
 		(instances
-			(project "pikvm-zimacube-hat"
+			(project "pikvm-zimacube-pcie"
 				(path "/000b005a-fd0c-4ff6-8812-06c24b51ed47"
 					(reference "J7")
 					(unit 1)
@@ -7241,7 +7241,7 @@
 			(uuid "defc5427-493c-4f60-b5e0-800111a77834")
 		)
 		(instances
-			(project "pikvm-zimacube-hat"
+			(project "pikvm-zimacube-pcie"
 				(path "/000b005a-fd0c-4ff6-8812-06c24b51ed47"
 					(reference "D1")
 					(unit 1)
@@ -7309,7 +7309,7 @@
 			(uuid "3cefc11b-543a-42b6-909e-6f92d65dafdc")
 		)
 		(instances
-			(project "pikvm-zimacube-hat"
+			(project "pikvm-zimacube-pcie"
 				(path "/000b005a-fd0c-4ff6-8812-06c24b51ed47"
 					(reference "F1")
 					(unit 1)
@@ -7319,7 +7319,7 @@
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 139.7 173.99 0)
+		(at 139.7 166.37 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -7375,7 +7375,7 @@
 			(uuid "f1c17108-bcd3-456a-81eb-258ca756f13e")
 		)
 		(instances
-			(project "pikvm-zimacube-hat"
+			(project "pikvm-zimacube-pcie"
 				(path "/000b005a-fd0c-4ff6-8812-06c24b51ed47"
 					(reference "#PWR025")
 					(unit 1)
@@ -7442,7 +7442,7 @@
 			(uuid "ce5046db-830f-4b68-8599-f0f23cff0c96")
 		)
 		(instances
-			(project "pikvm-zimacube-hat"
+			(project "pikvm-zimacube-pcie"
 				(path "/000b005a-fd0c-4ff6-8812-06c24b51ed47"
 					(reference "R6")
 					(unit 1)
@@ -7508,7 +7508,7 @@
 			(uuid "36568097-9571-4d90-bdc8-a4061677c5a4")
 		)
 		(instances
-			(project "pikvm-zimacube-hat"
+			(project "pikvm-zimacube-pcie"
 				(path "/000b005a-fd0c-4ff6-8812-06c24b51ed47"
 					(reference "#PWR021")
 					(unit 1)
@@ -7573,7 +7573,7 @@
 			(uuid "68437a3e-7a07-4788-b675-400aa84816e5")
 		)
 		(instances
-			(project "pikvm-zimacube-hat"
+			(project "pikvm-zimacube-pcie"
 				(path "/000b005a-fd0c-4ff6-8812-06c24b51ed47"
 					(reference "#PWR012")
 					(unit 1)
@@ -7639,7 +7639,7 @@
 			(uuid "14197a8f-a4a6-42bb-ad49-3b6c8da143c6")
 		)
 		(instances
-			(project "pikvm-zimacube-hat"
+			(project "pikvm-zimacube-pcie"
 				(path "/000b005a-fd0c-4ff6-8812-06c24b51ed47"
 					(reference "#PWR019")
 					(unit 1)
@@ -7706,7 +7706,7 @@
 			(uuid "213f3916-d245-4fab-873d-427759a8ac5d")
 		)
 		(instances
-			(project "pikvm-zimacube-hat"
+			(project "pikvm-zimacube-pcie"
 				(path "/000b005a-fd0c-4ff6-8812-06c24b51ed47"
 					(reference "R3")
 					(unit 1)
@@ -7773,7 +7773,7 @@
 			(uuid "975de22a-d0e6-4d2e-92e3-c97ba6fecf8c")
 		)
 		(instances
-			(project "pikvm-zimacube-hat"
+			(project "pikvm-zimacube-pcie"
 				(path "/000b005a-fd0c-4ff6-8812-06c24b51ed47"
 					(reference "R9")
 					(unit 1)
@@ -7850,7 +7850,7 @@
 			(uuid "8d26b549-644d-44b1-89b7-dbd6b840ea65")
 		)
 		(instances
-			(project "pikvm-zimacube-hat"
+			(project "pikvm-zimacube-pcie"
 				(path "/000b005a-fd0c-4ff6-8812-06c24b51ed47"
 					(reference "D3")
 					(unit 1)
@@ -7926,7 +7926,7 @@
 			(uuid "d544e8ba-d45c-47be-b656-895561d293ea")
 		)
 		(instances
-			(project "pikvm-zimacube-hat"
+			(project "pikvm-zimacube-pcie"
 				(path "/000b005a-fd0c-4ff6-8812-06c24b51ed47"
 					(reference "U3")
 					(unit 1)
@@ -8002,7 +8002,7 @@
 			(uuid "472a9637-a010-4ff9-b6be-34be78391d64")
 		)
 		(instances
-			(project "pikvm-zimacube-hat"
+			(project "pikvm-zimacube-pcie"
 				(path "/000b005a-fd0c-4ff6-8812-06c24b51ed47"
 					(reference "U2")
 					(unit 1)
@@ -8068,7 +8068,7 @@
 			(uuid "bfdc2015-8820-417f-b3a6-6991f877cade")
 		)
 		(instances
-			(project "pikvm-zimacube-hat"
+			(project "pikvm-zimacube-pcie"
 				(path "/000b005a-fd0c-4ff6-8812-06c24b51ed47"
 					(reference "#PWR022")
 					(unit 1)
@@ -8078,7 +8078,7 @@
 	)
 	(symbol
 		(lib_id "power:+3.3V")
-		(at 139.7 166.37 0)
+		(at 139.7 173.99 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -8133,7 +8133,7 @@
 			(uuid "b5d104d2-063d-4495-8bdc-e249128e058a")
 		)
 		(instances
-			(project "pikvm-zimacube-hat"
+			(project "pikvm-zimacube-pcie"
 				(path "/000b005a-fd0c-4ff6-8812-06c24b51ed47"
 					(reference "#PWR027")
 					(unit 1)
@@ -8198,7 +8198,7 @@
 			(uuid "fc902bae-d50c-420f-99d8-6d2b4a8f0829")
 		)
 		(instances
-			(project "pikvm-zimacube-hat"
+			(project "pikvm-zimacube-pcie"
 				(path "/000b005a-fd0c-4ff6-8812-06c24b51ed47"
 					(reference "#PWR08")
 					(unit 1)
@@ -8264,7 +8264,7 @@
 			(uuid "2f4e0b55-d922-4739-852a-2981a8b85caa")
 		)
 		(instances
-			(project "pikvm-zimacube-hat"
+			(project "pikvm-zimacube-pcie"
 				(path "/000b005a-fd0c-4ff6-8812-06c24b51ed47"
 					(reference "#PWR09")
 					(unit 1)
@@ -8330,7 +8330,7 @@
 			(uuid "997047ca-f0a0-4656-9748-16f426c98963")
 		)
 		(instances
-			(project "pikvm-zimacube-hat"
+			(project "pikvm-zimacube-pcie"
 				(path "/000b005a-fd0c-4ff6-8812-06c24b51ed47"
 					(reference "#PWR01")
 					(unit 1)
@@ -8397,7 +8397,7 @@
 			(uuid "7277bc84-3c87-4ab7-b476-9df94a63342f")
 		)
 		(instances
-			(project "pikvm-zimacube-hat"
+			(project "pikvm-zimacube-pcie"
 				(path "/000b005a-fd0c-4ff6-8812-06c24b51ed47"
 					(reference "R11")
 					(unit 1)
@@ -8463,7 +8463,7 @@
 			(uuid "ea62b061-ecbb-44fa-bd75-f31aa871d80a")
 		)
 		(instances
-			(project "pikvm-zimacube-hat"
+			(project "pikvm-zimacube-pcie"
 				(path "/000b005a-fd0c-4ff6-8812-06c24b51ed47"
 					(reference "#PWR03")
 					(unit 1)
@@ -8530,7 +8530,7 @@
 			(uuid "f3840d74-371c-4f36-9eb0-af2134b3cb85")
 		)
 		(instances
-			(project "pikvm-zimacube-hat"
+			(project "pikvm-zimacube-pcie"
 				(path "/000b005a-fd0c-4ff6-8812-06c24b51ed47"
 					(reference "R7")
 					(unit 1)
@@ -8596,7 +8596,7 @@
 			(uuid "5118c9d5-0f1a-4d58-b796-3e0e945cd70b")
 		)
 		(instances
-			(project "pikvm-zimacube-hat"
+			(project "pikvm-zimacube-pcie"
 				(path "/000b005a-fd0c-4ff6-8812-06c24b51ed47"
 					(reference "#FLG04")
 					(unit 1)
@@ -8662,7 +8662,7 @@
 			(uuid "767d3490-c68a-4b63-afde-79a6f5ae85de")
 		)
 		(instances
-			(project "pikvm-zimacube-hat"
+			(project "pikvm-zimacube-pcie"
 				(path "/000b005a-fd0c-4ff6-8812-06c24b51ed47"
 					(reference "#PWR024")
 					(unit 1)
@@ -8843,7 +8843,7 @@
 			(uuid "d996030f-a5ee-47c1-ab37-f1c845932f08")
 		)
 		(instances
-			(project "pikvm-zimacube-hat"
+			(project "pikvm-zimacube-pcie"
 				(path "/000b005a-fd0c-4ff6-8812-06c24b51ed47"
 					(reference "J1")
 					(unit 1)
@@ -8910,7 +8910,7 @@
 			(uuid "e1c7fcbe-a629-4d3c-b042-47591918eb29")
 		)
 		(instances
-			(project "pikvm-zimacube-hat"
+			(project "pikvm-zimacube-pcie"
 				(path "/000b005a-fd0c-4ff6-8812-06c24b51ed47"
 					(reference "R10")
 					(unit 1)
@@ -9001,7 +9001,7 @@
 			(uuid "f07c7ad6-1ac9-40a0-87c5-0be07e44aa9e")
 		)
 		(instances
-			(project "pikvm-zimacube-hat"
+			(project "pikvm-zimacube-pcie"
 				(path "/000b005a-fd0c-4ff6-8812-06c24b51ed47"
 					(reference "J2")
 					(unit 1)
@@ -9074,7 +9074,7 @@
 			(uuid "d8fc6c8c-e5be-4764-8f17-65f111a74ddb")
 		)
 		(instances
-			(project "pikvm-zimacube-hat"
+			(project "pikvm-zimacube-pcie"
 				(path "/000b005a-fd0c-4ff6-8812-06c24b51ed47"
 					(reference "J6")
 					(unit 1)
@@ -9141,7 +9141,7 @@
 			(uuid "9bc518d4-d835-4840-8a35-e475a2e31525")
 		)
 		(instances
-			(project "pikvm-zimacube-hat"
+			(project "pikvm-zimacube-pcie"
 				(path "/000b005a-fd0c-4ff6-8812-06c24b51ed47"
 					(reference "R8")
 					(unit 1)
@@ -9207,7 +9207,7 @@
 			(uuid "b234b8ed-a086-4040-aeb0-2346ec9de86b")
 		)
 		(instances
-			(project "pikvm-zimacube-hat"
+			(project "pikvm-zimacube-pcie"
 				(path "/000b005a-fd0c-4ff6-8812-06c24b51ed47"
 					(reference "#PWR02")
 					(unit 1)
@@ -9273,7 +9273,7 @@
 			(uuid "2fafc6b6-7926-4779-82a8-b36dca9c3403")
 		)
 		(instances
-			(project "pikvm-zimacube-hat"
+			(project "pikvm-zimacube-pcie"
 				(path "/000b005a-fd0c-4ff6-8812-06c24b51ed47"
 					(reference "#FLG01")
 					(unit 1)
@@ -9350,7 +9350,7 @@
 			(uuid "30691945-bd90-4250-9b93-0d0fc1545d37")
 		)
 		(instances
-			(project "pikvm-zimacube-hat"
+			(project "pikvm-zimacube-pcie"
 				(path "/000b005a-fd0c-4ff6-8812-06c24b51ed47"
 					(reference "D2")
 					(unit 1)
@@ -9417,7 +9417,7 @@
 			(uuid "560a3917-809a-4f4d-9eb4-5f58ac851f77")
 		)
 		(instances
-			(project "pikvm-zimacube-hat"
+			(project "pikvm-zimacube-pcie"
 				(path "/000b005a-fd0c-4ff6-8812-06c24b51ed47"
 					(reference "R2")
 					(unit 1)
@@ -9490,7 +9490,7 @@
 			(uuid "e4508c1e-f0be-440a-b385-573cbf4e6b16")
 		)
 		(instances
-			(project "pikvm-zimacube-hat"
+			(project "pikvm-zimacube-pcie"
 				(path "/000b005a-fd0c-4ff6-8812-06c24b51ed47"
 					(reference "Q1")
 					(unit 1)
@@ -9566,7 +9566,7 @@
 			(uuid "53e23a53-b5f4-4668-a889-6d3a9217beb9")
 		)
 		(instances
-			(project "pikvm-zimacube-hat"
+			(project "pikvm-zimacube-pcie"
 				(path "/000b005a-fd0c-4ff6-8812-06c24b51ed47"
 					(reference "U4")
 					(unit 1)
@@ -9631,7 +9631,7 @@
 			(uuid "a51cec75-a33a-4283-a4d8-4acd1862c255")
 		)
 		(instances
-			(project "pikvm-zimacube-hat"
+			(project "pikvm-zimacube-pcie"
 				(path "/000b005a-fd0c-4ff6-8812-06c24b51ed47"
 					(reference "#PWR014")
 					(unit 1)
@@ -9698,7 +9698,7 @@
 			(uuid "cd4d7125-4a66-45ea-bf17-3fa3d8bcf4c5")
 		)
 		(instances
-			(project "pikvm-zimacube-hat"
+			(project "pikvm-zimacube-pcie"
 				(path "/000b005a-fd0c-4ff6-8812-06c24b51ed47"
 					(reference "J5")
 					(unit 1)
@@ -9764,7 +9764,7 @@
 			(uuid "3487d7f5-1fdf-4a4f-9c04-74c04aa66694")
 		)
 		(instances
-			(project "pikvm-zimacube-hat"
+			(project "pikvm-zimacube-pcie"
 				(path "/000b005a-fd0c-4ff6-8812-06c24b51ed47"
 					(reference "#PWR05")
 					(unit 1)
@@ -9831,7 +9831,7 @@
 			(uuid "1a4a1f9b-5d89-41d1-b30c-19e8543e0ebb")
 		)
 		(instances
-			(project "pikvm-zimacube-hat"
+			(project "pikvm-zimacube-pcie"
 				(path "/000b005a-fd0c-4ff6-8812-06c24b51ed47"
 					(reference "R5")
 					(unit 1)
@@ -9898,7 +9898,7 @@
 			(uuid "bc655e07-7aec-4a7d-9eb9-1d757ddd40d9")
 		)
 		(instances
-			(project "pikvm-zimacube-hat"
+			(project "pikvm-zimacube-pcie"
 				(path "/000b005a-fd0c-4ff6-8812-06c24b51ed47"
 					(reference "R4")
 					(unit 1)
@@ -9964,7 +9964,7 @@
 			(uuid "68034b72-af4b-4728-9a49-57937ba6aa7a")
 		)
 		(instances
-			(project "pikvm-zimacube-hat"
+			(project "pikvm-zimacube-pcie"
 				(path "/000b005a-fd0c-4ff6-8812-06c24b51ed47"
 					(reference "#PWR011")
 					(unit 1)
@@ -10031,7 +10031,7 @@
 			(uuid "ec07a70a-cdb0-4129-b1ee-d98584c7f7db")
 		)
 		(instances
-			(project "pikvm-zimacube-hat"
+			(project "pikvm-zimacube-pcie"
 				(path "/000b005a-fd0c-4ff6-8812-06c24b51ed47"
 					(reference "R1")
 					(unit 1)
@@ -10097,7 +10097,7 @@
 			(uuid "49a42b62-32cb-436f-9101-8c8cbb22f925")
 		)
 		(instances
-			(project "pikvm-zimacube-hat"
+			(project "pikvm-zimacube-pcie"
 				(path "/000b005a-fd0c-4ff6-8812-06c24b51ed47"
 					(reference "#PWR06")
 					(unit 1)
@@ -10203,7 +10203,7 @@
 			(uuid "e43d5de5-331b-4150-b13d-b36a2e121ef0")
 		)
 		(instances
-			(project "pikvm-zimacube-hat"
+			(project "pikvm-zimacube-pcie"
 				(path "/000b005a-fd0c-4ff6-8812-06c24b51ed47"
 					(reference "J3")
 					(unit 1)
@@ -10279,7 +10279,7 @@
 			(uuid "a3825bf7-f4d6-43a1-bf41-9b595c83a2c2")
 		)
 		(instances
-			(project "pikvm-zimacube-hat"
+			(project "pikvm-zimacube-pcie"
 				(path "/000b005a-fd0c-4ff6-8812-06c24b51ed47"
 					(reference "U1")
 					(unit 1)
@@ -10345,7 +10345,7 @@
 			(uuid "72860704-17dd-466d-826b-c23e8126c848")
 		)
 		(instances
-			(project "pikvm-zimacube-hat"
+			(project "pikvm-zimacube-pcie"
 				(path "/000b005a-fd0c-4ff6-8812-06c24b51ed47"
 					(reference "#PWR013")
 					(unit 1)
@@ -10412,7 +10412,7 @@
 			(uuid "f8c541ba-73f5-4828-b762-4c74e0701d81")
 		)
 		(instances
-			(project "pikvm-zimacube-hat"
+			(project "pikvm-zimacube-pcie"
 				(path "/000b005a-fd0c-4ff6-8812-06c24b51ed47"
 					(reference "#FLG03")
 					(unit 1)
