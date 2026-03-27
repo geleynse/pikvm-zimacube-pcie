@@ -7136,7 +7136,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "2818be8b-9103-4844-980d-7a993b1f5da4")
-		(property "Reference" "J6"
+		(property "Reference" "J5"
 			(at 149.86 164.338 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7201,7 +7201,7 @@
 		(instances
 			(project "pikvm-zimacube-pcie"
 				(path "/000b005a-fd0c-4ff6-8812-06c24b51ed47"
-					(reference "J6")
+					(reference "J5")
 					(unit 1)
 				)
 			)
@@ -9490,7 +9490,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "aae53ffd-3368-4e5a-8fd2-51fb6b3f92c3")
-		(property "Reference" "J5"
+		(property "Reference" "J4"
 			(at 119.38 164.592 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9558,7 +9558,7 @@
 		(instances
 			(project "pikvm-zimacube-pcie"
 				(path "/000b005a-fd0c-4ff6-8812-06c24b51ed47"
-					(reference "J5")
+					(reference "J4")
 					(unit 1)
 				)
 			)
