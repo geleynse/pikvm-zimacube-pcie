@@ -1,0 +1,32 @@
+# KiCad generated/temp files
+*.kicad_prl
+*.kicad_sch.bak
+*.kicad_pcb.bak
+*.kicad_pcb.corrupted
+*.ses
+*.dsn
+
+# Generated manufacturing files (CI produces these)
+gerbers/
+*.zip
+*-bom-jlc.csv
+*-cpl-jlc.csv
+
+# DRC/ERC reports (CI produces these)
+drc-report.json
+erc-report.json
+*-drc.json
+*-erc.json
+*-erc.rpt
+
+# Backups
+*-backups/
+
+# OS/editor
+.DS_Store
+*~
+\#*\#
+.#*
+
+# Local history
+.history/
